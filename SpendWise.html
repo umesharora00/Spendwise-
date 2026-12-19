@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SpendWise</title>
+<meta name="claude:search" content="SpendWise is a minimal expense tracker for students and freelancers. Add expenses through an amount, category and note flow, track income, budgets, savings goals and analytics. Styled like an iOS fintech app in off-white, grey, coral red and black.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#F2F2F2;--card:#fff;--line:#DAD9D4;--mut:#9D9C98;--red:#E63D3A;--ink:#131313;--key:#e6e6e3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131313;--card:#1f1f1f;--line:#333;--key:#2a2a2a;--ink:#F2F2F2}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:440px;min-height:100vh;position:relative;padding:18px 18px 110px}
+h1,h2,h3{margin:0}.mut{color:var(--mut);font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.06);margin-bottom:14px}
+.dark{background:#131313;color:#F2F2F2;position:relative;overflow:hidden}.dark:after{content:"";position:absolute;right:-30px;bottom:-50px;width:140px;height:140px;border-radius:50%;background:var(--red);opacity:.9}
+.big{font-size:32px;font-weight:700;position:relative;z-index:1}
+.btn{border:0;background:linear-gradient(#ee4a47,var(--red));color:#fff;font:600 16px inherit;padding:16px;border-radius:999px;width:100%;box-shadow:0 8px 18px rgba(230,61,58,.3);cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.g{background:var(--key);color:var(--ink);box-shadow:none}
+.tx{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.tx:last-child{border:0}
+.ic{width:42px;height:42px;border-radius:14px;background:var(--key);display:grid;place-items:center;font-size:21px;flex:none}
+.tx .m{flex:1;min-width:0}.tx .m b,.tx .m span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.neg{color:var(--red);font-weight:700}.pos{color:#131313;font-weight:700}
+@media(prefers-color-scheme:dark){.pos{color:#F2F2F2}}
+.pills{display:flex;gap:8px;margin:12px 0;overflow-x:auto}.pill{border:0;padding:9px 18px;border-radius:999px;background:var(--key);color:var(--ink);font:600 14px inherit;white-space:nowrap}.pill.on{background:var(--red);color:#fff}
+input,select{width:100%;border:0;background:var(--key);color:var(--ink);padding:13px 14px;border-radius:14px;font:15px inherit;outline:none;margin-bottom:8px}
+nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(404px,calc(100% - 28px));background:var(--card);border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;justify-content:space-around;align-items:center;padding:8px 6px;backdrop-filter:blur(14px);z-index:5}
+nav button{border:0;background:none;color:var(--mut);font:600 11px inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;cursor:pointer}nav button i{font-style:normal;font-size:21px}nav button.on{color:var(--red)}
+nav .plus{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;font-size:30px;margin-top:-26px;box-shadow:0 8px 18px rgba(230,61,58,.4);justify-content:center}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;justify-content:center;overflow:auto}.ov.a{animation:up .25s}@keyframes up{from{transform:translateY(30px);opacity:0}}
+.ov>div{width:100%;max-width:440px;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;min-height:100%}
+.amt{text-align:center;font-size:54px;font-weight:700;padding:34px 10px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:auto 0 18px}.keys button{border:0;border-radius:20px;background:var(--key);color:var(--ink);font:600 26px inherit;padding:18px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.cat{border:0;border-radius:18px;background:var(--key);color:var(--ink);padding:14px 4px;font:500 12px inherit;display:flex;flex-direction:column;align-items:center;gap:6px}.cat span{font-size:28px}.cat.on{background:var(--red);color:#fff;box-shadow:0 6px 14px rgba(230,61,58,.35)}
+.back{border:0;background:none;color:var(--ink);font-size:26px;padding:0 6px}
+.bar{height:9px;border-radius:9px;background:var(--key);overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .4s}
+.ok{width:96px;height:96px;border-radius:50%;background:var(--red);color:#fff;font-size:50px;display:grid;place-items:center;margin:40px auto 18px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(0)}}
+.modal{position:fixed;inset:0;background:rgba(19,19,19,.55);z-index:20;display:grid;place-items:center;padding:24px}.modal .card{max-width:340px;width:100%}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+</style></head><body><div id="app"></div><div id="layer"></div>
+<script>
+const $=s=>document.querySelector(s),fmt=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const BASE=[['🍔','Food'],['🛍️','Shopping'],['🚕','Transport'],['🚗','Auto / Cab'],['📄','Bills'],['🎬','Entertainment'],['❤️','Health'],['🎓','Education'],['👤','Personal'],['✨','Other']];
+const EXTRA={Student:[['🏫','College Fees'],['📚','Books'],['✏️','Stationery'],['🏠','Hostel / Rent'],['📱','Recharge'],['📝','Exam Fees']],Freelancer:[['💻','Software'],['🌐','Internet'],['🖥️','Equipment'],['📣','Marketing']]};
+const INC=[['💼','Freelancing'],['🧑‍💻','Part-time Job'],['👛','Pocket Money'],['🏆','Scholarship'],['💰','Other Income']];
+let db={tx:[],budget:30000,goal:{name:'',target:0,saved:0},mode:'Student',name:'Umesh',custom:[],loans:[]};
+try{const s=localStorage.getItem('spendwise');if(s)db={...db,...JSON.parse(s)}}catch(e){}
+const save=()=>{try{localStorage.setItem('spendwise',JSON.stringify(db))}catch(e){}};
+const expCats=()=>[...BASE,...(EXTRA[db.mode]||[]),...db.custom.map(n=>['⭐',n])];
+const icon=t=>{const c=[...BASE,...INC,...EXTRA.Student,...EXTRA.Freelancer].find(x=>x[1]===t.cat);return c?c[0]:'⭐'};
+let view='home',tf={type:'all',q:'',cat:''},per='month',f=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sum=(a,t)=>a.filter(x=>x.type===t).reduce((s,x)=>s+x.amt,0);
+const ym=d=>d.slice(0,7),nowM=()=>new Date().toISOString().slice(0,7);
+const when=d=>{const x=new Date(d),t=new Date(),tm=x.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});return x.toDateString()===t.toDateString()?'Today • '+tm:x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' • '+tm};
+const txRow=t=>`<div class="tx" onclick="edit('${t.id}')"><div class="ic">${icon(t)}</div><div class="m"><b>${esc(t.cat)}</b><span class="mut">${esc(t.note||'—')} · ${when(t.date)}</span></div><div class="${t.type==='exp'?'neg':'pos'}">${t.type==='exp'?'−':'+'}${fmt(t.amt)}</div></div>`;
+function days(n){const o=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);o.push(d)}return o}
+function chart(){const ds=days(7),v=ds.map(d=>db.tx.filter(x=>x.type==='exp'&&new Date(x.date).toDateString()===d.toDateString()).reduce((s,x)=>s+x.amt,0)),m=Math.max(...v,1);
+const p=v.map((y,i)=>[20+i*50,100-y/m*80]);const pl=p.map(a=>a.join(',')).join(' ');
+return `<svg viewBox="0 0 340 130" width="100%"><polygon points="20,100 ${pl} 320,100" fill="#E63D3A" opacity=".15"/><polyline points="${pl}" fill="none" stroke="#E63D3A" stroke-width="3" stroke-linejoin="round"/>${p.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="4" fill="#131313"/>`).join('')}${ds.map((d,i)=>`<text x="${20+i*50}" y="122" font-size="11" text-anchor="middle" fill="#9D9C98">${d.toLocaleDateString('en-US',{weekday:'short'})}</text>`).join('')}</svg>`}
+function render(){const A=$('#app'),inc=sum(db.tx,'inc'),exp=sum(db.tx,'exp'),mexp=sum(db.tx.filter(x=>ym(x.date)===nowM()),'exp');let h='';
+if(view==='home'){const rec=[...db.tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4),pct=db.budget?mexp/db.budget*100:0;
+h=`<div class="row"><h2>💸 SpendWise</h2><button class="pill" onclick="go('tx')">🕘 History</button></div><p style="margin:14px 0 12px"><span class="mut">Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'},</span><br><b style="font-size:24px">${esc(db.name)} 👋</b></p>
+<div class="card dark"><span style="position:relative;z-index:1">Total Balance</span><div class="big">${fmt(inc-exp)}</div></div>
+<div class="row" style="margin-bottom:14px"><div class="card" style="flex:1;margin:0"><span class="mut">↗ Income</span><br><b>${fmt(inc)}</b></div><div class="card" style="flex:1;margin:0"><span class="mut" style="color:var(--red)">↓ Expenses</span><br><b>${fmt(exp)}</b></div></div>
+<div class="card" onclick="go('loan')" style="cursor:pointer"><div class="row"><b>🤝 Udhaar</b><span class="mut">Open →</span></div><div class="row" style="margin-top:8px"><span>You’ll get <b>${fmt(loanSum('gave'))}</b></span><span>You owe <b class="neg">${fmt(loanSum('took'))}</b></span></div></div><div class="card"><div class="row"><b>Monthly Spending</b><b class="neg">${fmt(mexp)}</b></div>${chart()}<div class="bar" style="margin-top:8px"><i style="width:${Math.min(pct,100)}%"></i></div><p class="mut" style="margin:6px 0 0">${pct>=100?'⚠️ Budget exceeded':pct>=80?'⚠️ Close to your budget limit':fmt(Math.max(db.budget-mexp,0))+' left of '+fmt(db.budget)}</p></div>
+<div class="card"><div class="row"><b>Recent Transactions</b><a class="mut" href="#" onclick="go('tx');return false">See All →</a></div>${rec.length?rec.map(txRow).join(''):'<div class="empty">No transactions yet.<br>Tap + to add your first.</div>'}</div>`}
+if(view==='tx'){let l=[...db.tx].sort((a,b)=>b.date.localeCompare(a.date)).filter(t=>tf.type==='all'||t.type===tf.type).filter(t=>!tf.cat||t.cat===tf.cat).filter(t=>(t.cat+t.note).toLowerCase().includes(tf.q.toLowerCase()));
+const cats=[...new Set(db.tx.map(t=>t.cat))];
+h=`<h2>Transactions</h2><div class="pills">${[['all','All'],['inc','Income'],['exp','Expense']].map(a=>`<button class="pill ${tf.type===a[0]?'on':''}" onclick="tf.type='${a[0]}';render()">${a[1]}</button>`).join('')}</div>
+<input placeholder="Search transactions" value="${esc(tf.q)}" oninput="tf.q=this.value;render();this.focus()"><select onchange="tf.cat=this.value;render()"><option value="">All categories</option>${cats.map(c=>`<option ${tf.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+<div class="card">${l.length?l.map(txRow).join(''):'<div class="empty">Nothing found.</div>'}</div>`}
+if(view==='ana'){const lim=new Date();per==='week'?lim.setDate(lim.getDate()-7):per==='month'?lim.setMonth(lim.getMonth()-1):lim.setFullYear(lim.getFullYear()-1);
+const l=db.tx.filter(t=>new Date(t.date)>=lim),i=sum(l,'inc'),e=sum(l,'exp'),by={};l.filter(t=>t.type==='exp').forEach(t=>by[t.cat]=(by[t.cat]||0)+t.amt);const mx=Math.max(i,e,1);
+h=`<h2>Analytics</h2><div class="pills">${['week','month','year'].map(p=>`<button class="pill ${per===p?'on':''}" onclick="per='${p}';render()">${p[0].toUpperCase()+p.slice(1)}ly</button>`).join('')}</div>
+<div class="card"><b>Income vs Expenses</b><p class="mut" style="margin:10px 0 4px">Income ${fmt(i)}</p><div class="bar"><i style="width:${i/mx*100}%;background:#131313"></i></div><p class="mut" style="margin:10px 0 4px">Expenses ${fmt(e)}</p><div class="bar"><i style="width:${e/mx*100}%"></i></div><p style="margin:12px 0 0"><b>Savings: ${fmt(i-e)}</b> <span class="mut">(${i?Math.round((i-e)/i*100):0}% of income)</span></p></div>
+<div class="card"><b>Category breakdown</b>${Object.keys(by).length?Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div style="margin-top:12px"><div class="row"><span>${esc(c)}</span><b>${fmt(v)}</b></div><div class="bar"><i style="width:${v/e*100}%"></i></div></div>`).join(''):'<div class="empty">No expenses in this period.</div>'}</div>`}
+if(view==='goals'){const g=db.goal,gp=g.target?Math.min(g.saved/g.target*100,100):0;
+h=`<h2>Goals</h2><div class="card" style="margin-top:14px"><b>Monthly budget</b><p class="mut">Spent ${fmt(mexp)} this month</p><input type="number" inputmode="decimal" value="${db.budget}" onchange="db.budget=+this.value||0;save();render()"><div class="bar"><i style="width:${Math.min(db.budget?mexp/db.budget*100:0,100)}%"></i></div></div>
+<div class="card"><b>Savings goal</b><input placeholder="Goal name (e.g. Laptop)" value="${esc(g.name)}" onchange="db.goal.name=this.value;save();render()" style="margin-top:10px"><input type="number" inputmode="decimal" placeholder="Target amount" value="${g.target||''}" onchange="db.goal.target=+this.value||0;save();render()">
+${g.target?`<div class="row"><span>${fmt(g.saved)} saved</span><b>${Math.round(gp)}%</b></div><div class="bar"><i style="width:${gp}%"></i></div><input type="number" id="ga" inputmode="decimal" placeholder="Add to savings" style="margin-top:12px"><button class="btn" onclick="db.goal.saved+=+$('#ga').value||0;save();render()">Add to goal</button>`:''}</div>`}
+if(view==='pro'){h=`<h2>Profile</h2><div class="card" style="margin-top:14px"><span class="mut">Name</span><input value="${esc(db.name)}" onchange="db.name=this.value||'You';save()"><span class="mut">Mode</span><div class="pills">${['Student','Freelancer'].map(m=>`<button class="pill ${db.mode===m?'on':''}" onclick="db.mode='${m}';save();render()">${m}</button>`).join('')}</div><span class="mut">Currency: INR (₹)</span></div>
+<div class="card"><b>Manage categories</b><div class="row" style="margin-top:10px"><input id="nc" placeholder="New category" style="margin:0"><button class="pill on" onclick="addCat($('#nc').value)">Add</button></div><p class="mut">${db.custom.length?'Custom: '+db.custom.map(esc).join(', '):'No custom categories yet.'}</p></div>
+<button class="btn g" onclick="exportCsv()" style="margin-bottom:10px">Export data (CSV)</button><button class="btn" onclick="ask('Delete all data? This cannot be undone.',()=>{db.tx=[];db.custom=[];db.loans=[];db.goal={name:'',target:0,saved:0};save();render()})">Reset all data</button>`}
+if(view==='loan'){const L2=[...db.loans].sort((a,b)=>b.date.localeCompare(a.date));h=`<div class="row"><button class="back" onclick="go('home')">‹</button><h2>Udhaar</h2><button class="pill on" onclick="newLoan()">+ Add</button></div><div class="row" style="margin:14px 0"><div class="card" style="flex:1;margin:0"><span class="mut">You’ll get</span><br><b>${fmt(loanSum('gave'))}</b></div><div class="card" style="flex:1;margin:0"><span class="mut" style="color:var(--red)">You owe</span><br><b>${fmt(loanSum('took'))}</b></div></div><div class="card">${L2.length?L2.map(loanRow).join(''):'<div class="empty">No udhaar recorded yet.<br>Tap + Add to note money you gave or took.</div>'}</div>`}
+const N=[['home','🏠','Home'],['ana','📊','Analytics'],['add'],['goals','🎯','Goals'],['pro','👤','Profile']];
+A.innerHTML=h+`<nav>${N.map(n=>n[0]==='add'?`<button class="plus" onclick="startFlow('exp')" aria-label="Add expense">+</button>`:`<button class="${view===n[0]||(n[0]==='home'&&(view==='tx'||view==='loan'))?'on':''}" onclick="go('${n[0]}')"><i>${n[1]}</i>${n[2]}</button>`).join('')}</nav>`}
+function go(v){view=v;render();scrollTo(0,0)}
+const loanSum=d=>db.loans.filter(x=>!x.settled&&x.dir===d).reduce((s,x)=>s+x.amt,0);
+const loanRow=x=>`<div class="tx" style="cursor:default;${x.settled?'opacity:.5':''}"><div class="ic">${x.dir==='gave'?'📤':'📥'}</div><div class="m"><b>${esc(x.person)}</b><span class="mut">${x.dir==='gave'?'Gave':'Took'} · ${x.method} · ${when(x.date)}${x.note?' · '+esc(x.note):''}</span></div><div style="text-align:right;flex:none"><b class="${x.dir==='took'?'neg':'pos'}">${fmt(x.amt)}</b><br>${x.settled?'<span class="mut" style="font-size:12px">Settled</span>':`<a href="#" class="neg" style="font-size:12px" onclick="settle('${x.id}');return false">Mark ${x.dir==='gave'?'received':'paid'}</a>`}<br><a href="#" class="mut" style="font-size:12px" onclick="delLoan('${x.id}');return false">Delete</a></div></div>`;
+let lf=null;
+function settle(id){const x=db.loans.find(l=>l.id===id);if(x){x.settled=true;save();render()}}
+function delLoan(id){ask('Delete this udhaar entry?',()=>{db.loans=db.loans.filter(l=>l.id!==id);save();render()})}
+function newLoan(){lf={dir:'gave',person:'',amt:'',method:'Cash',note:'',err:''};loanForm(true)}
+function closeLoan(){lf=null;$('#layer').innerHTML='';render()}
+function loanForm(first){const l=lf;$('#layer').innerHTML=`<div class="ov${first?' a':''}"><div><div class="row"><button class="back" onclick="closeLoan()">‹</button><b style="font-size:17px">Add Udhaar</b><span style="width:30px"></span></div><div class="pills" style="margin-top:20px">${[['gave','I gave'],['took','I took']].map(a=>`<button class="pill ${l.dir===a[0]?'on':''}" onclick="lf.dir='${a[0]}';loanForm()">${a[1]}</button>`).join('')}</div><input placeholder="${l.dir==='gave'?'Who did you give to?':'Who did you take from?'}" value="${esc(l.person)}" oninput="lf.person=this.value"><input type="number" inputmode="decimal" placeholder="Amount (₹)" value="${l.amt}" oninput="lf.amt=this.value"><p class="mut" style="margin:8px 0 0">${l.dir==='gave'?'Given by':'Taken by'}</p><div class="pills">${['Cash','Online'].map(m=>`<button class="pill ${l.method===m?'on':''}" onclick="lf.method='${m}';loanForm()">${m==='Cash'?'💵 Cash':'📲 Online'}</button>`).join('')}</div><input maxlength="100" placeholder="Note (optional)" value="${esc(l.note)}" oninput="lf.note=this.value">${l.err?`<p class="neg">${l.err}</p>`:''}<div style="margin-top:auto;padding-top:16px"><button class="btn" onclick="saveLoan()">Save ✓</button></div></div></div>`}
+function saveLoan(){const l=lf;if(!l.person.trim()||!(+l.amt>0)){l.err='Enter a name and a valid amount';loanForm();return}db.loans.push({id:crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random(),dir:l.dir,person:l.person.trim(),amt:+l.amt,method:l.method,note:l.note.trim().slice(0,100),date:new Date().toISOString(),settled:false});save();closeLoan()}
+function addCat(n){n=n.trim();if(n&&!db.custom.includes(n)){db.custom.push(n);save();render()}}
+function exportCsv(){const r=['date,type,category,amount,note',...db.tx.map(t=>[t.date,t.type,t.cat,t.amt,'"'+t.note.replace(/"/g,'""')+'"'].join(','))].join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(r);a.download='spendwise.csv';a.click()}
+function ask(m,fn){const e=document.createElement('div');e.className='modal';e.innerHTML=`<div class="card"><b>${m}</b><div class="row" style="margin-top:16px"><button class="btn g">Cancel</button><button class="btn">Confirm</button></div></div>`;const b=e.querySelectorAll('button');b[0].onclick=()=>e.remove();b[1].onclick=()=>{e.remove();fn()};document.body.appendChild(e)}
+/* flow */
+function startFlow(type){f={type,amt:'',cat:null,note:'',id:null,step:1,q:''};flow()}
+function edit(id){const t=db.tx.find(x=>x.id===id);f={type:t.type,amt:String(t.amt),cat:t.cat,note:t.note,id,step:1,q:''};flow()}
+function closeFlow(){f=null;$('#layer').innerHTML='';$('#layer').dataset.s='';render()}
+function key(k){if(k==='b')f.amt=f.amt.slice(0,-1);else if(k==='.'){if(!f.amt.includes('.'))f.amt=(f.amt||'0')+'.'}else if(f.amt.length<9&&!/\.\d\d$/.test(f.amt))f.amt+=k;flow()}
+function flow(){const L=$('#layer'),isI=f.type==='inc',cats=(isI?INC:expCats()).filter(c=>c[1].toLowerCase().includes(f.q.toLowerCase()));let h='';
+const top=(t,b)=>`<div class="row"><button class="back" onclick="${b}">‹</button><b style="font-size:17px">${t}</b><span style="width:30px"></span></div>`;
+if(f.step===1)h=`${top(isI?'Add Income':f.id?'Edit Transaction':'Add Expense','closeFlow()')}<p class="mut" style="text-align:center;margin:26px 0 0">${isI?'How much did you receive?':'How much did you spend?'}</p><div class="amt">₹${f.amt||'0'}<span style="color:var(--red)">|</span></div>
+<div class="keys">${[1,2,3,4,5,6,7,8,9,'.',0,'⌫'].map(k=>`<button onclick="key('${k==='⌫'?'b':k}')">${k}</button>`).join('')}</div><button class="btn" onclick="+f.amt>0?(f.step=2,flow()):0" ${+f.amt>0?'':'style="opacity:.4"'}>Next →</button>
+${f.id?'':`<p class="mut" style="text-align:center;margin:14px 0 0"><a href="#" style="color:var(--red)" onclick="f.type='${isI?'exp':'inc'}';f.cat=null;flow();return false">Switch to ${isI?'expense':'income'}</a></p>`}`;
+if(f.step===2)h=`${top('Choose Category','f.step=1;flow()')}<h3 style="margin:18px 0 10px">${isI?'Where did it come from?':'Where did you spend?'}</h3><input placeholder="Search category…" value="${esc(f.q)}" oninput="f.q=this.value;flow();document.querySelector('#layer input').focus()"><div class="grid">${cats.map(c=>`<button class="cat ${f.cat===c[1]?'on':''}" onclick="f.cat='${c[1].replace(/'/g,"\\'")}';flow()"><span>${c[0]}</span>${esc(c[1])}</button>`).join('')}</div>
+${f.q&&!cats.length&&!isI?`<button class="btn g" onclick="addCat(f.q);f.cat=f.q.trim();f.q='';flow()">+ Create “${esc(f.q)}”</button>`:''}<div style="margin-top:auto;padding-top:14px"><button class="btn" onclick="f.cat?(f.step=3,flow()):0" ${f.cat?'':'style="opacity:.4"'}>Next →</button></div>`;
+if(f.step===3)h=`${top('Add Note','f.step=2;flow()')}<input id="nt" maxlength="100" placeholder="${isI?'What was it for?':'What did you buy?'}" value="${esc(f.note)}" oninput="f.note=this.value;$('#pv').textContent=this.value||'No note'" style="margin-top:22px"><p class="mut" style="margin:0 0 14px">Optional • One line only • max 100</p>
+<div class="card"><div class="row"><div class="ic">${icon({cat:f.cat})}</div><div style="flex:1"><b>${esc(f.cat)}</b><br><span class="mut" id="pv">${esc(f.note)||'No note'}</span></div><b style="font-size:19px">${fmt(f.amt)}</b></div></div><div style="margin-top:auto"><button class="btn" onclick="commit()">Save ${isI?'Income':'Expense'} ✓</button></div>`;
+if(f.step===4)h=`<div class="ok">✓</div><h2 style="text-align:center">${isI?'Income':'Expense'} Saved!</h2><div class="amt" style="padding:14px">${fmt(f.amt)}</div><div class="card"><div class="row"><div class="ic">${icon({cat:f.cat})}</div><div style="flex:1"><b>${esc(f.cat)}</b><br><span class="mut">${esc(f.note)||'No note'}</span></div></div></div><div style="margin-top:auto"><button class="btn" onclick="closeFlow()">Done</button></div>`;
+const had=L.querySelector('input:focus');const an=L.dataset.s!==String(f.step);L.dataset.s=f.step;L.innerHTML=`<div class="ov${an?' a':''}"><div>${h}${f.step===1&&f.id?`<button class="btn g" style="margin-top:10px;color:var(--red)" onclick="ask('Delete this transaction?',()=>{db.tx=db.tx.filter(x=>x.id==='${f.id}'?false:true);save();closeFlow()})">Delete</button>`:''}</div></div>`;
+if(f.step===3&&!had)$('#nt').focus({preventScroll:true})}
+function commit(){const t={id:f.id||(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()),type:f.type,amt:+f.amt,cat:f.cat,note:f.note.trim().slice(0,100),date:new Date().toISOString()};
+if(f.id){const o=db.tx.find(x=>x.id===f.id);t.date=o.date;db.tx=db.tx.map(x=>x.id===f.id?t:x)}else db.tx.push(t);save();f.step=4;flow()}
+render();
+</script></body></html>
